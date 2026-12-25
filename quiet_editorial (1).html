@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박병용 ♥ 이지범 결혼식에 초대합니다</title>
+
+  <!-- Open Graph (카카오톡/SNS 공유 미리보기용) -->
+  <meta property="og:title" content="박병용 ♥ 이지범 결혼식에 초대합니다" />
+  <meta property="og:description" content="2027년 6월 5일 토요일 오전 10시 50분 | 호텔 ICC 웨딩홀 3층 그랜드볼룸" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Serif KR & Cormorant Garamond (영문 세리프 라벨용) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            paper: '#FFFFFF',
+            charcoal: '#2B2826',
+            warmgray: '#635C56',
+            muted: '#7E756D',
+            borderbeige: '#E8E0D8',
+            accent: '#9A5B4E',
+            accentlight: '#F4E8E5',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'serif'],
+            eng: ['"Cormorant Garamond"', '"Noto Serif KR"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 기본 스크롤 및 에디토리얼 타이포그래피 설정 */
+    html {
+      scroll-behavior: smooth;
+      background-color: #EFECE7;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Serif KR', serif;
+      color: #2B2826;
+      background-color: #EFECE7;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      font-size: 15.5px;
+      line-height: 1.8;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* 데스크톱에서는 은은한 배경 위 스마트폰 프레임처럼 중앙 정렬 */
+    .invitation-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      background-color: #FAF8F5;
+      min-height: 100vh;
+      box-shadow: 0 20px 60px rgba(43, 40, 38, 0.08);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 영문 상단 라벨 스타일 (로즈 테라코타 포인트 & 최소 13px 확보) */
+    .eng-label {
+      font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+      letter-spacing: 0.2em;
+      font-size: clamp(13px, 3.6vw, 14px);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #9A5B4E;
+    }
+
+    /* 아이폰 12 미니(375px) 등 소형 모바일 화면 최적화 */
+    @media (max-width: 390px) {
+      .section-pad {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+      .cover-name {
+        font-size: 21px !important;
+        letter-spacing: 0.16em !important;
+      }
+      .calendar-grid {
+        gap: 10px 2px !important;
+      }
+      .transport-tab {
+        font-size: 13px !important;
+        padding-left: 2px !important;
+        padding-right: 2px !important;
+      }
+    }
+
+    /* 스크롤 페이드인 애니메이션 */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 아코디언 부드러운 펼침 효과 */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .accordion-content.open {
+      max-height: 420px;
+      opacity: 1;
+    }
+
+    /* 토스트 메시지 애니메이션 */
+    .toast-box {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 얇은 커스텀 구분선 */
+    .hairline {
+      height: 1px;
+      background-color: #E8E0D8;
+      width: 100%;
+    }
+
+    /* 사진 필터 (은은한 화보 무드) */
+    .editorial-photo {
+      filter: grayscale(10%) contrast(102%) brightness(99%);
+      transition: transform 0.8s ease;
+    }
+
+    .photo-frame:hover .editorial-photo {
+      transform: scale(1.015);
+    }
+  </style>
+</head>
+<body>
+  <!-- 모바일 청첩장 메인 컨테이너 (max-width: 440px) -->
+  <main class="invitation-shell">
+
+    <!-- 1. 메인 화보 섹션 (COVER) -->
+    <section class="section-pad bg-paper px-6 pt-12 pb-16 text-center">
+      <p class="eng-label mb-6">OUR WEDDING DAY</p>
+
+      <!-- 메인 웨딩 사진 프레임 -->
+      <div class="photo-frame relative mx-auto w-full overflow-hidden bg-[#F2EFEA] aspect-[3/4] border border-borderbeige">
+        <img
+          id="coverPhoto"
+          src="https://placehold.co/720x960/E9E4DC/5C564E?text=BY+%E2%99%A5+JB"
+          alt="박병용과 이지범의 웨딩 화보"
+          class="editorial-photo h-full w-full object-cover"
+          onerror="this.src='https://placehold.co/720x960/E9E4DC/5C564E?text=OUR+WEDDING+DAY'"
+        />
+      </div>
+
+      <!-- 로컬 이미지 업로드 미리보기 버튼 (최소 높이 44px) -->
+      <div class="mt-4 mb-10 flex justify-center">
+        <label
+          for="photoUpload"
+          class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-accent/40 bg-accentlight px-5 py-2 text-[13px] font-medium text-accent transition hover:bg-accent hover:text-paper"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" />
+          </svg>
+          우리 사진 넣어 보기
+        </label>
+        <input id="photoUpload" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- 신랑 · 신부 성함 -->
+      <div class="mb-7 flex items-center justify-center gap-5">
+        <span class="cover-name text-[clamp(22px,6vw,25px)] font-medium tracking-[0.2em] text-charcoal">박병용</span>
+        <span class="h-5 w-[1px] bg-accent/40"></span>
+        <span class="cover-name text-[clamp(22px,6vw,25px)] font-medium tracking-[0.2em] text-charcoal">이지범</span>
+      </div>
+
+      <!-- 영문 날짜 (로즈 테라코타 포인트) & 한글 예식 정보 -->
+      <p class="font-eng text-[clamp(24px,6.5vw,28px)] font-semibold tracking-[0.08em] text-accent mb-3">June 5, 2027</p>
+      <div class="space-y-1.5 text-[15px] leading-[1.7] text-warmgray">
+        <p class="font-medium text-charcoal">
+          <span class="text-accent">2027년 06월 05일(토)</span> 오전 10시 50분
+        </p>
+        <p>호텔 ICC 웨딩홀 그랜드볼룸 (3층)</p>
+      </div>
+    </section>
+
+    <div class="hairline"></div>
+
+    <!-- 2. 초대 글 (INVITATION) -->
+    <section class="fade-section section-pad bg-ivory px-6 py-20 text-center">
+      <p class="eng-label mb-8">INVITATION</p>
+
+      <div class="mx-auto max-w-[320px] text-[15.5px] leading-[2.1] text-charcoal font-normal">
+        <p>서로 다른 길을 걸어온 두 사람이</p>
+        <p>같은 꿈을 꾸며 함께 걸어가려 합니다.</p>
+        <p>소중한 걸음으로 축복해 주시면</p>
+        <p>더없는 기쁨이 되겠습니다.</p>
+      </div>
+
+      <div class="my-12 flex justify-center">
+        <span class="block h-[1px] w-12 bg-accent/40"></span>
+      </div>
+
+      <!-- 양가 부모님 및 신랑·신부 성함 -->
+      <div class="space-y-3.5 text-[15px] text-charcoal">
+        <p class="flex flex-wrap items-center justify-center gap-1.5">
+          <span class="text-warmgray">박강우 · 김해영</span>
+          <span class="text-[13.5px] text-muted">의 아들</span>
+          <span class="font-medium tracking-[0.06em] text-charcoal">박병용</span>
+        </p>
+        <p class="flex flex-wrap items-center justify-center gap-1.5">
+          <span class="text-warmgray">이기열 · 서민경</span>
+          <span class="text-[13.5px] text-muted">의 딸</span>
+          <span class="font-medium tracking-[0.06em] text-charcoal">이지범</span>
+        </p>
+      </div>
+
+      <!-- 연락처 보기 토글 버튼 (최소 높이 44px) -->
+      <div class="mt-10">
+        <button
+          id="contactToggleBtn"
+          type="button"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-accent/40 bg-paper px-7 py-2.5 text-[14px] font-medium tracking-[0.04em] text-accent transition hover:bg-accentlight"
+        >
+          <span>연락처 보기</span>
+          <svg id="contactArrow" class="h-4 w-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+
+        <!-- 연락처 목록 -->
+        <div id="contactPanel" class="accordion-content mt-4">
+          <div class="rounded-sm border border-borderbeige bg-paper p-5 text-left space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderbeige/70 pb-4">
+              <div>
+                <p class="text-[13px] font-medium text-accent mb-0.5">신랑</p>
+                <p class="text-[15.5px] font-medium text-charcoal">박병용</p>
+                <p class="text-[14px] text-warmgray mt-0.5">010-3341-1742</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="tel:010-3341-1742" class="inline-flex min-h-[44px] min-w-[58px] items-center justify-center rounded-full border border-accent/40 bg-accentlight px-4 text-[13.5px] font-medium text-accent hover:bg-accent hover:text-paper transition">전화</a>
+                <a href="sms:010-3341-1742" class="inline-flex min-h-[44px] min-w-[58px] items-center justify-center rounded-full border border-borderbeige bg-ivory px-4 text-[13.5px] text-charcoal hover:border-accent hover:text-accent transition">문자</a>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[13px] font-medium text-accent mb-0.5">신부</p>
+                <p class="text-[15.5px] font-medium text-charcoal">이지범</p>
+                <p class="text-[14px] text-warmgray mt-0.5">010-6570-3949</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="tel:010-6570-3949" class="inline-flex min-h-[44px] min-w-[58px] items-center justify-center rounded-full border border-accent/40 bg-accentlight px-4 text-[13.5px] font-medium text-accent hover:bg-accent hover:text-paper transition">전화</a>
+                <a href="sms:010-6570-3949" class="inline-flex min-h-[44px] min-w-[58px] items-center justify-center rounded-full border border-borderbeige bg-ivory px-4 text-[13.5px] text-charcoal hover:border-accent hover:text-accent transition">문자</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline"></div>
+
+    <!-- 3. 예식일 및 달력 (WEDDING DAY) -->
+    <section class="fade-section section-pad bg-paper px-6 py-20 text-center">
+      <p class="eng-label mb-3">WEDDING DAY</p>
+      <p class="text-[clamp(16px,4.4vw,18px)] font-semibold tracking-[0.08em] text-accent mb-10">2027.06.05 SAT AM 10:50</p>
+
+      <!-- 2027년 6월 미니멀 달력 -->
+      <div class="mx-auto max-w-[330px] border-t border-b border-borderbeige py-7">
+        <div class="calendar-grid grid grid-cols-7 gap-y-4 text-[14.5px]">
+          <!-- 요일 헤더 -->
+          <span class="text-accent font-eng text-[13px] font-semibold">S</span>
+          <span class="text-muted font-eng text-[13px] font-semibold">M</span>
+          <span class="text-muted font-eng text-[13px] font-semibold">T</span>
+          <span class="text-muted font-eng text-[13px] font-semibold">W</span>
+          <span class="text-muted font-eng text-[13px] font-semibold">T</span>
+          <span class="text-muted font-eng text-[13px] font-semibold">F</span>
+          <span class="text-muted font-eng text-[13px] font-semibold">S</span>
+
+          <!-- 달력 날짜 (2027년 6월 1일 = 화요일) -->
+          <span></span>
+          <span></span>
+          <span class="py-1.5 text-warmgray">1</span>
+          <span class="py-1.5 text-warmgray">2</span>
+          <span class="py-1.5 text-warmgray">3</span>
+          <span class="py-1.5 text-warmgray">4</span>
+          <span class="flex items-center justify-center">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent text-paper font-semibold shadow-sm ring-4 ring-accentlight">5</span>
+          </span>
+
+          <span class="py-1.5 text-accent font-medium">6</span>
+          <span class="py-1.5 text-warmgray">7</span>
+          <span class="py-1.5 text-warmgray">8</span>
+          <span class="py-1.5 text-warmgray">9</span>
+          <span class="py-1.5 text-warmgray">10</span>
+          <span class="py-1.5 text-warmgray">11</span>
+          <span class="py-1.5 text-warmgray">12</span>
+
+          <span class="py-1.5 text-accent font-medium">13</span>
+          <span class="py-1.5 text-warmgray">14</span>
+          <span class="py-1.5 text-warmgray">15</span>
+          <span class="py-1.5 text-warmgray">16</span>
+          <span class="py-1.5 text-warmgray">17</span>
+          <span class="py-1.5 text-warmgray">18</span>
+          <span class="py-1.5 text-warmgray">19</span>
+
+          <span class="py-1.5 text-accent font-medium">20</span>
+          <span class="py-1.5 text-warmgray">21</span>
+          <span class="py-1.5 text-warmgray">22</span>
+          <span class="py-1.5 text-warmgray">23</span>
+          <span class="py-1.5 text-warmgray">24</span>
+          <span class="py-1.5 text-warmgray">25</span>
+          <span class="py-1.5 text-warmgray">26</span>
+
+          <span class="py-1.5 text-accent font-medium">27</span>
+          <span class="py-1.5 text-warmgray">28</span>
+          <span class="py-1.5 text-warmgray">29</span>
+          <span class="py-1.5 text-warmgray">30</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- 실시간 D-Day 문구 -->
+      <div class="mt-8">
+        <p id="ddayText" class="inline-block rounded-full bg-accentlight px-6 py-2.5 text-[15px] text-charcoal tracking-[0.02em]">
+          앞으로 <span id="ddayCount" class="font-semibold text-accent">--</span>일 남았어요
+        </p>
+      </div>
+    </section>
+
+    <div class="hairline"></div>
+
+    <!-- 4. 오시는 길 (LOCATION) -->
+    <section class="fade-section section-pad bg-ivory px-6 py-20 text-center">
+      <p class="eng-label mb-3">LOCATION</p>
+      <h2 class="text-[clamp(20px,5.2vw,22px)] font-medium tracking-[0.06em] text-charcoal mb-6">오시는 길</h2>
+
+      <div class="mb-7 space-y-1.5">
+        <p class="text-[16px] font-medium text-charcoal">호텔 ICC 웨딩홀 그랜드볼룸 (3층)</p>
+        <p class="text-[14.5px] text-warmgray">대전광역시 유성구 엑스포로123번길 55</p>
+      </div>
+
+      <!-- 미니멀 약도 카드 영역 -->
+      <div class="relative mx-auto mb-5 overflow-hidden rounded-sm border border-borderbeige bg-paper p-5">
+        <div class="relative flex h-44 w-full flex-col items-center justify-center border border-dashed border-borderbeige bg-ivory/70">
+          <!-- 심플한 도로 라인 장식 (SVG) -->
+          <svg class="absolute inset-0 h-full w-full opacity-45" viewBox="0 0 320 180" fill="none">
+            <path d="M0 110 H320" stroke="#D7D1C6" stroke-width="6" />
+            <path d="M160 0 V180" stroke="#D7D1C6" stroke-width="5" />
+            <path d="M60 0 L120 180" stroke="#E5E0D7" stroke-width="3" />
+            <path d="M240 0 L280 180" stroke="#E5E0D7" stroke-width="3" />
+          </svg>
+          <!-- 핀 아이콘 -->
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-accent text-paper shadow-sm ring-4 ring-accentlight">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <span class="rounded-full bg-paper px-3.5 py-1 text-[13px] font-medium text-charcoal border border-borderbeige">
+              호텔 ICC 웨딩홀
+            </span>
+          </div>
+        </div>
+
+        <!-- 주소 복사 & 길찾기 버튼 (최소 높이 44px) -->
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="copyText('대전광역시 유성구 엑스포로123번길 55', '주소가 복사되었습니다.')"
+            class="flex min-h-[46px] items-center justify-center gap-1.5 rounded-sm border border-accent/40 bg-accentlight py-2.5 text-[14px] font-medium text-accent transition hover:bg-accent hover:text-paper"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+            </svg>
+            주소 복사
+          </button>
+          <a
+            href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20ICC%20%EC%9B%A8%EB%94%A9%ED%99%80"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-[46px] items-center justify-center gap-1.5 rounded-sm bg-accent py-2.5 text-[14px] font-medium text-paper transition hover:opacity-90"
+          >
+            길찾기
+          </a>
+        </div>
+
+        <!-- 지도 앱 바로가기 링크 (최소 13px) -->
+        <div class="mt-4 flex items-center justify-center gap-4 text-[13px] text-warmgray">
+          <a href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20ICC%20%EC%9B%A8%EB%94%A9%ED%99%80" target="_blank" rel="noopener noreferrer" class="py-1 hover:text-accent transition">네이버지도</a>
+          <span class="h-3 w-[1px] bg-borderbeige"></span>
+          <a href="https://map.kakao.com/link/search/%ED%98%B8%ED%85%94%20ICC%20%EC%9B%A8%EB%94%A9%ED%99%80" target="_blank" rel="noopener noreferrer" class="py-1 hover:text-accent transition">카카오맵</a>
+          <span class="h-3 w-[1px] bg-borderbeige"></span>
+          <a href="https://tmap.life/search?name=%ED%98%B8%ED%85%94ICC" target="_blank" rel="noopener noreferrer" class="py-1 hover:text-accent transition">티맵</a>
+        </div>
+      </div>
+
+      <!-- 교통편 탭 전환 안내 -->
+      <div class="mt-8 text-left">
+        <div class="grid grid-cols-4 border-b border-borderbeige text-center text-[13.5px]">
+          <button type="button" data-tab="bus" class="transport-tab min-h-[44px] border-b-2 border-accent pb-2 font-medium text-accent transition">시내버스</button>
+          <button type="button" data-tab="train" class="transport-tab min-h-[44px] border-b-2 border-transparent pb-2 text-muted hover:text-accent transition">기차</button>
+          <button type="button" data-tab="express" class="transport-tab min-h-[44px] border-b-2 border-transparent pb-2 text-muted hover:text-accent transition">고속버스</button>
+          <button type="button" data-tab="car" class="transport-tab min-h-[44px] border-b-2 border-transparent pb-2 text-muted hover:text-accent transition">자가용</button>
+        </div>
+
+        <div class="mt-5 min-h-[150px] rounded-sm border border-borderbeige bg-paper p-5 text-[14.5px] leading-[1.85] text-warmgray">
+          <!-- 시내버스 -->
+          <div id="tab-bus" class="transport-panel space-y-3">
+            <p><strong class="font-medium text-accent">618, 911</strong> · 스마트시티아파트5단지 하차</p>
+            <p><strong class="font-medium text-accent">121</strong> · 대전MBC / TJB방송국 하차</p>
+            <p><strong class="font-medium text-accent">707</strong> · 스마트시티2단지 하차 후 도보 약 5분</p>
+          </div>
+
+          <!-- 기차 -->
+          <div id="tab-train" class="transport-panel hidden space-y-3.5">
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">대전역(경부선)</p>
+              <p>버스 707번(약 30분) / 지하철(반석행) 정부청사역 4번 출구 하차 → 버스 618번 환승(택시 약 20분)</p>
+            </div>
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">서대전역(호남선)</p>
+              <p>버스 612번 탑승 → 대전역 하차 후 버스·지하철 이용</p>
+            </div>
+          </div>
+
+          <!-- 고속버스 -->
+          <div id="tab-express" class="transport-panel hidden space-y-3.5">
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">유성고속버스터미널</p>
+              <p>버스 911번, 121번(약 20~30분) / 택시 약 15분</p>
+            </div>
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">정부청사고속버스터미널</p>
+              <p>매표소 앞 버스 911번 / 정부청사 서문 앞 버스 618번</p>
+            </div>
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">대전복합버스터미널</p>
+              <p>버스 102번(정부청사역 하차 → 618번) 또는 106번(갤러리아타임월드 하차 → 911번) / 택시 약 30분</p>
+            </div>
+          </div>
+
+          <!-- 자가용 · 택시 -->
+          <div id="tab-car" class="transport-panel hidden space-y-3.5">
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">서울 방면</p>
+              <p>북대전 IC 좌회전 → 대덕컨벤션센터 삼거리 우회전 → 엑스포과학공원 사거리 좌회전</p>
+            </div>
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">유성 IC 방면</p>
+              <p>우회전 후 다음 사거리에서 우회전 → 지하차도 진입 금지(직진) → 충남대 정문 → 엑스포과학공원 사거리 직진</p>
+            </div>
+            <div>
+              <p class="font-medium text-charcoal mb-0.5">부산 방면</p>
+              <p>대전 IC → 중리동 사거리 → 오정동 농수산시장 → 둔산대교</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline"></div>
+
+    <!-- 5. 마음 전하기 (ACCOUNT) -->
+    <section class="fade-section section-pad bg-paper px-6 py-20 text-center">
+      <p class="eng-label mb-3">ACCOUNT</p>
+      <h2 class="text-[clamp(20px,5.2vw,22px)] font-medium tracking-[0.06em] text-charcoal mb-3">마음 전하기</h2>
+      <p class="text-[14.5px] leading-[1.85] text-warmgray mb-10">
+        참석이 어려우신 분들을 위해<br />마음 전하실 곳을 안내해 드립니다.
+      </p>
+
+      <div class="space-y-3 text-left">
+        <!-- 신랑 측 아코디언 -->
+        <div class="rounded-sm border border-borderbeige bg-ivory">
+          <button
+            type="button"
+            onclick="toggleAccordion('groomAccount', 'groomArrow')"
+            class="flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-[15px] text-charcoal"
+          >
+            <span>신랑 <strong class="font-medium text-accent">박병용</strong> 측 계좌번호</span>
+            <svg id="groomArrow" class="h-4 w-4 text-accent transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div id="groomAccount" class="accordion-content">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-borderbeige bg-paper px-5 py-4">
+              <div>
+                <p class="text-[13.5px] text-muted">우리은행 · 예금주 박병용</p>
+                <p class="mt-0.5 text-[15.5px] font-medium tracking-[0.03em] text-charcoal">1002-750-759474</p>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('1002-750-759474', '신랑 측 계좌번호가 복사되었습니다.')"
+                class="min-h-[44px] min-w-[68px] rounded-sm border border-accent/40 bg-accentlight px-4 text-[13.5px] font-medium text-accent transition hover:bg-accent hover:text-paper"
+              >
+                복사
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 신부 측 아코디언 -->
+        <div class="rounded-sm border border-borderbeige bg-ivory">
+          <button
+            type="button"
+            onclick="toggleAccordion('brideAccount', 'brideArrow')"
+            class="flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-[15px] text-charcoal"
+          >
+            <span>신부 <strong class="font-medium text-accent">이지범</strong> 측 계좌번호</span>
+            <svg id="brideArrow" class="h-4 w-4 text-accent transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div id="brideAccount" class="accordion-content">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-borderbeige bg-paper px-5 py-4">
+              <div>
+                <p class="text-[13.5px] text-muted">우리은행 · 예금주 이지범</p>
+                <p class="mt-0.5 text-[15.5px] font-medium tracking-[0.03em] text-charcoal">1002-255-017040</p>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('1002-255-017040', '신부 측 계좌번호가 복사되었습니다.')"
+                class="min-h-[44px] min-w-[68px] rounded-sm border border-accent/40 bg-accentlight px-4 text-[13.5px] font-medium text-accent transition hover:bg-accent hover:text-paper"
+              >
+                복사
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline"></div>
+
+    <!-- 6. 마무리 인사 (FOOTER) -->
+    <footer class="fade-section section-pad bg-ivory px-6 pt-20 pb-16 text-center">
+      <p class="eng-label mb-3">THANK YOU</p>
+      <h2 class="text-[clamp(20px,5.2vw,22px)] font-medium tracking-[0.06em] text-charcoal mb-6">감사합니다</h2>
+      <p class="mx-auto max-w-[310px] text-[15px] leading-[2.0] text-warmgray font-normal mb-12">
+        저희 두 사람의 시작을 함께해 주시는<br />
+        모든 분들께 감사드립니다.<br />
+        보내 주시는 따뜻한 마음을 배워<br />
+        오래도록 행복하게 살겠습니다.
+      </p>
+
+      <button
+        type="button"
+        onclick="copyCurrentLink()"
+        class="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-accent/40 bg-paper px-6 py-2.5 text-[14px] font-medium text-accent transition hover:bg-accent hover:text-paper"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+        </svg>
+        청첩장 링크 복사
+      </button>
+
+      <p class="mt-10 font-eng text-[13px] tracking-[0.18em] text-muted">
+        BYUNGYONG &amp; JIBEOM · 2027.06.05
+      </p>
+    </footer>
+  </main>
+
+  <!-- 복사 완료 토스트 메시지 -->
+  <div id="toast" class="toast-box rounded-full bg-charcoal px-6 py-3 text-[13.5px] text-paper shadow-lg">
+    복사되었습니다.
+  </div>
+
+  <script>
+    // 1. 스크롤 페이드인 (IntersectionObserver)
+    (function initScrollReveal() {
+      const sections = document.querySelectorAll('.fade-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach((sec) => sec.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    })();
+
+    // 2. 메인 웨딩 사진 로컬 업로드 미리보기
+    const photoUpload = document.getElementById('photoUpload');
+    const coverPhoto = document.getElementById('coverPhoto');
+    if (photoUpload && coverPhoto) {
+      photoUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (ev.target && typeof ev.target.result === 'string') {
+            coverPhoto.src = ev.target.result;
+            showToast('사진이 적용되었습니다.');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 3. 연락처 토글
+    const contactToggleBtn = document.getElementById('contactToggleBtn');
+    const contactPanel = document.getElementById('contactPanel');
+    const contactArrow = document.getElementById('contactArrow');
+    if (contactToggleBtn && contactPanel && contactArrow) {
+      contactToggleBtn.addEventListener('click', () => {
+        const isOpen = contactPanel.classList.toggle('open');
+        contactArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    }
+
+    // 4. 아코디언 토글 (계좌번호)
+    function toggleAccordion(panelId, arrowId) {
+      const panel = document.getElementById(panelId);
+      const arrow = document.getElementById(arrowId);
+      if (!panel || !arrow) return;
+      const isOpen = panel.classList.toggle('open');
+      arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // 5. 교통편 탭 전환
+    const transportTabs = document.querySelectorAll('.transport-tab');
+    const transportPanels = document.querySelectorAll('.transport-panel');
+    transportTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        transportTabs.forEach((t) => {
+          t.classList.remove('border-accent', 'font-medium', 'text-accent');
+          t.classList.add('border-transparent', 'text-muted');
+        });
+        tab.classList.remove('border-transparent', 'text-muted');
+        tab.classList.add('border-accent', 'font-medium', 'text-accent');
+
+        transportPanels.forEach((panel) => {
+          if (panel.id === `tab-${target}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 6. 실시간 D-Day 계산 (2027-06-05 10:50 KST 기준)
+    function updateDDay() {
+      const ddayText = document.getElementById('ddayText');
+      if (!ddayText) return;
+      const weddingDate = new Date('2027-06-05T10:50:00+09:00');
+      const now = new Date();
+      // 날짜 단위 비교를 위해 시간차 계산 후 올림 처리
+      const diffMs = weddingDate.getTime() - now.getTime();
+      const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+      if (diffDays > 0) {
+        ddayText.innerHTML = `앞으로 <span class="font-semibold text-accent">${diffDays}일</span> 남았어요`;
+      } else if (diffDays === 0) {
+        ddayText.innerHTML = `<span class="font-semibold text-accent">오늘, 결혼합니다 ♥</span>`;
+      } else {
+        ddayText.innerHTML = `결혼한 지 <span class="font-semibold text-accent">${Math.abs(diffDays)}일</span> 되었습니다`;
+      }
+    }
+    updateDDay();
+
+    // 7. 클립보드 복사 유틸 (iFrame 호환 execCommand 폴백 포함)
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function copyText(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.setAttribute('readonly', '');
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage || '복사되었습니다.');
+      } catch (err) {
+        showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function copyCurrentLink() {
+      copyText(window.location.href, '청첩장 링크가 복사되었습니다.');
+    }
+  </script>
+</body>
+</html>
